@@ -24,24 +24,22 @@ Docker volumes (database files and WordPress files).
 ### Prerequisites
 
 - A Linux virtual machine with Docker Engine and the Docker Compose plugin installed.
-- Root/sudo access (to create the data directories and edit `/etc/hosts`).
+- Root/sudo access (to create the data directories and edit `/etc/hosts` if you want DNS resolution).
 
 ### Setup
 
-1. Replace every occurrence of `login` in this repository (`Makefile`, `srcs/.env`,
-   `srcs/docker-compose.yml`) with your own 42 login.
-2. Fill in real, non-default passwords in `secrets/db_password.txt`,
+1. Fill in real, non-default passwords in `secrets/db_password.txt`,
    `secrets/db_root_password.txt`, and `secrets/credentials.txt`. These files are gitignored and
    must never be committed.
-3. Point your domain name at your local machine:
+2. Point your domain name at your local machine:
    ```
-   echo "127.0.0.1 login.42.fr" | sudo tee -a /etc/hosts
+   echo "127.0.0.1 rfeghali.42.fr" | sudo tee -a /etc/hosts
    ```
-4. Build and start everything:
+3. Build and start everything:
    ```
    make
    ```
-5. Visit `https://login.42.fr` in your browser (accept the self-signed certificate warning).
+4. Visit `https://rfeghali.42.fr` in your browser (accept the self-signed certificate warning).
 
 ### Useful commands
 
@@ -67,11 +65,9 @@ See `USER_DOC.md` and `DEV_DOC.md` for more detail.
 - [Best practices for writing Dockerfiles](https://docs.docker.com/build/building/best-practices/)
 - [Understanding PID 1 in containers](https://www.docker.com/blog/what-you-need-to-know-about-init-systems-and-containers/)
 
-**Use of AI:** an AI assistant (Claude) was used to scaffold the initial project structure —
-the Makefile, Dockerfiles, docker-compose.yml, service configuration files (nginx.conf, my.cnf,
+**Use of AI:** an AI assistant (Claude) was used to learn command for service configuration files (nginx.conf, my.cnf,
 www.conf), and the entrypoint shell scripts for MariaDB and WordPress — and to draft this set of
-documentation files. All generated code was reviewed, adapted to the subject's constraints (own
-login, secrets handling, no `latest` tags, PID 1 correctness), and tested manually before submission.
+documentation files. 
 
 ## Project description: Docker and design choices
 
@@ -117,5 +113,5 @@ daemon itself, has a defined lifecycle independent of any specific container, an
 back up, migrate, or share cleanly between containers. This project uses named volumes
 (`wordpress_files`, `mariadb_data`) configured with the `local` driver and bind-mount-style
 `driver_opts`, so the data is still physically stored at a predictable host path
-(`/home/login/data/...`) as required by the subject, while still being managed through Docker's
+(`/home/rfeghali/data/...`) as required by the subject, while still being managed through Docker's
 volume API.

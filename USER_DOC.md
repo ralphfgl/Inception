@@ -58,7 +58,7 @@ dashboard itself, not by editing the secret file.
   container; look for `Up` / `running` / `healthy`.
 - `docker compose -f srcs/docker-compose.yml logs -f nginx` (swap the service name for
   `wordpress` or `mariadb`) tails that service's logs live.
-- Loading `https://login.42.fr` in a browser and seeing the WordPress homepage confirms the
+- Loading `https://rfeghali.42.fr` in a browser and seeing the WordPress homepage confirms the
   whole chain — NGINX → php-fpm → MariaDB — is working end to end.
 - If a container keeps restarting, `docker compose -f srcs/docker-compose.yml logs <service>`
   is the first place to look for the error.
